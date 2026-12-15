@@ -2,9 +2,12 @@
 <link rel="stylesheet" href="style.css">
 <body><div id="sky"></div>
 <header><button id="info">ⓘ　О методе</button><button id="sound" aria-label="Включить музыку">♫</button><button id="motion" aria-label="Остановить анимацию">❚❚</button></header>
+<audio id="music" preload="auto" autoplay loop playsinline src="music.mp3"></audio>
+<script src="sound.js"></script>
+<div id="signal" aria-hidden="true"><span></span><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a8 7 0 0116 0v2"/></svg><span id="count">9</span></div>
 <main>
 <div class="logo">✦　НУМЕРА　✦</div>
-<h1 aria-label="Магия твоего бренда"></h1>
+<div id="flight" aria-hidden="true"><div id="witch"></div></div><h1 aria-label="Магия твоего бренда"></h1>
 <div class="gift">Новогодний подарок от Морозовой</div>
 <label for="date">Введи дату рождения</label>
 <div class="field"><input id="date" inputmode="numeric" enterkeyhint="done" placeholder="ДД / ММ / ГГГГ" autocomplete="off" aria-describedby="hint"><button id="clear" aria-label="Очистить дату">×</button></div>
@@ -15,4 +18,4 @@
 <p id="notice" role="status"></p>
 <nav id="contacts" aria-label="Связаться с Морозовой"></nav></main>
 <dialog><button id="close" aria-label="Закрыть">×</button><article></article></dialog>
-<script src="texts.js"></script><script src="app.js"></script><audio preload="none" id="music" loop src="music.mp3"></audio><canvas id="dust"></canvas><button id="snitch" aria-label="Поймать золотой снитч"><span><b></b><b></b></span></button><script src="magic.js"></script></body></html>
+<script src="texts.js"></script><script src="activity.js"></script><script src="app.js"></script><canvas id="dust"></canvas><button id="snitch" aria-label="Поймать золотой снитч"><span><b></b><b></b></span></button><script src="magic.js"></script></body></html>

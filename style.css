@@ -36,9 +36,10 @@ small{font:15px Georgia;color:#f2ce8c;height:26px}
 dialog{background:radial-gradient(#fff8e6,#ebd1a2);width:min(92%,560px);max-height:87dvh;color:#372115;border:5px double #aa7633;padding:35px;border-radius:15px;animation:open .4s}
 @keyframes open{from{opacity:0;transform:scale(.85)}}
 dialog::backdrop{background:#010919bd;backdrop-filter:blur(6px)}
-#close{position:sticky;float:right;top:0;background:#572017;color:white;width:36px;border-radius:50%;height:36px}
+#close{position:sticky;display:block;margin:0 0 -36px auto;top:0;background:#572017;color:white;width:36px;border-radius:50%;height:36px}
 h2{font-size:35px;line-height:1;margin:12px auto}
-article p{font:17px/1.5 Georgia;text-align:left}
+article,article p{text-align:center;text-wrap:pretty}
+article p{font:17px/1.5 Georgia}
 article b{display:block;color:#842831;margin-top:18px}
 article .orb{width:120px;margin:auto;font-size:46px;padding-bottom:16px}
 .palette{display:flex;justify-content:center;gap:5px;font:12px Georgia}
@@ -62,7 +63,7 @@ h1{width:min(43vh,45vw);aspect-ratio:400/243;background:url(art.webp) top center
 #dust,#snitch{position:fixed;left:0;top:0;z-index:2;pointer-events:none}
 #snitch{width:60px;height:58px;pointer-events:auto;touch-action:manipulation;filter:drop-shadow(0 0 7px #ffab28aa);padding:0}
 #snitch span,#snitch b{background:url(art.webp) no-repeat;display:block;position:absolute;pointer-events:none}
-#snitch span{font-size:clamp(25px,3vw,39px);width:1em;height:1em;left:50%;top:50%;translate:-50% -50%;background-size:4em;background-position:-1.5em -2.73em}
+#snitch span{font-size:clamp(18px,1.65vw,26px);width:1em;height:1em;left:50%;top:50%;translate:-50% -50%;background-size:4em;background-position:-1.5em -2.73em}
 #snitch b{width:1.34em;height:1.1em;background-size:4em;bottom:55%;right:90%;background-position:-.05em -2.54em;transform-origin:94% 88%}
 #snitch b+b{left:90%;background-position:-2.53em -2.54em;transform-origin:6% 88%}
 .orb em,.orb em:after{position:absolute;top:13%;right:20%;width:17%;aspect-ratio:1;background:radial-gradient(white 12%,#fff7be 32%,#fff0 72%);clip-path:polygon(50% 0,59% 41%,100% 50%,59% 58%,50% 100%,41% 58%,0 50%,41% 41%);animation:glint 2.4s infinite}
@@ -178,3 +179,33 @@ body:has(dialog[open]){overflow:hidden}
  .orb{font-size:36px}
  #sky{background-size:100% 100%}
 }
+#signal{position:absolute;right:6%;top:85px;display:flex;align-items:center;gap:5px;font:18px Georgia;color:#ffdfa5;pointer-events:none;user-select:none;text-shadow:0 1px 5px #09091d}
+#signal span:first-child{width:8px;height:8px;border-radius:50%;background:#ffe9a0;box-shadow:0 0 6px gold,0 0 13px 4px #bd83ff;animation:shine 2s ease-in-out infinite alternate}
+@keyframes shine{to{background:#c59bff;opacity:.7;scale:.8}}
+#count{width:2ch;text-align:left}
+#flight{position:absolute;pointer-events:none;left:1%;top:15%;width:33%;height:clamp(160px,25vh,280px)}
+#witch{position:absolute;width:min(16vw,22vh,222px);aspect-ratio:1;background:url(chase.webp) 0 0/300% 200% no-repeat;translate:-50% -50%;filter:drop-shadow(0 3px 5px #0009)}
+.download{display:block;margin:12px auto 0;padding:11px 16px;background:#302144;font-size:20px}
+@media(max-width:1000px){
+ #flight{position:relative;inset:auto;width:100%;height:clamp(120px,16svh,150px);margin:16px auto 0;overflow:hidden}
+ #witch{width:clamp(96px,13svh,124px)}
+ #signal{top:calc(59px + env(safe-area-inset-top));right:10px;font-size:15px;gap:3px}
+ #flight+h1{margin-top:0;width:min(65vw,28svh)}
+ #snitch span{font-size:14px}
+ #snitch{height:48px;width:48px;margin:5px 6px}
+}
+@media(prefers-reduced-motion:reduce){#witch{transform:translate(74%,58%)!important;background-position:0 0!important;visibility:visible!important}}
+
+@media(prefers-reduced-motion:reduce){#witch{opacity:1!important}.rider{display:none}}
+
+#next{display:flex;align-items:center;justify-content:center;text-align:center;margin-inline:auto;line-height:1.2;min-height:54px;padding-block:12px}
+article>h2:first-child{padding-inline:39px;text-wrap:balance}
+article>h2{margin-inline:auto;text-align:center}
+#witch{clip-path:inset(0.7%)}
+@media(max-width:760px),(pointer:coarse){
+ #close{margin-bottom:-44px}
+ article>h2:first-child{padding-inline:45px;font-size:clamp(24px,7vw,35px)}
+}
+@media(max-width:350px){article>.tarot{width:145px}}
+#sound.invite{border-color:#ffda90;box-shadow:0 0 12px #ffbd5766;animation:musicInvite 1.6s ease-in-out 3 alternate}
+@keyframes musicInvite{to{box-shadow:0 0 18px #ffbf68aa;color:#ffe7ab}}

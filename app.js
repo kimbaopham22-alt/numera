@@ -16,10 +16,11 @@ function render(){
  const math=[a?(+d>22?d.split('').join(' + '):d):'День',b?m:'Месяц',c?y.split('').join('+')+(sum(y)>22?' → '+sum(y):''):'Год']
  $('balls').innerHTML=titles.slice(0,3).map((name,i)=>'<button class="ball" data-id="'+i+'"><small>'+math[i]+'</small><span class="orb">'+(code[i]||'✧')+'<em></em></span>'+name+'</button>').join('')
  const count=[0,1,2].filter(i=>seen.has(i)).length
- $('next').textContent=!complete?'✧　Посмотреть пример':count<3?'Открыть следующую сферу · '+(count+1)+'/3':!seen.has(3)?'✦　Открыть карту Таро':'✉　Послание от Морозовой'
+ $('next').textContent=!complete?'Посмотреть пример':count<3?'Открыть следующую сферу · '+(count+1)+'/3':!seen.has(3)?'✦　Открыть карту Таро':'✉　Послание от Морозовой'
  $('actions').hidden=!seen.has(4)
 }
 function change(){
+ personalStarted=false;cardOpened=false
  const digits=input.value.replace(/\D/g,'').slice(0,8)
  input.value=[digits.slice(0,2),digits.slice(2,4),digits.slice(4)].filter(Boolean).join(' / ')
  seen.clear();example=false;$('notice').textContent='';render()
@@ -44,13 +45,16 @@ function show(html){
 }
 function openSphere(i){
  if(!complete){input.focus();$('hint').textContent='Введи полную дату или открой пример';return}
+ if(!example&&!personalStarted){track('start');personalStarted=true}
+ if(i===3&&!cardOpened){track(example?'demo_card':'card');cardOpened=true}
  if(i!==3)seen.add(i)
  render()
  show((i===3?tarotCard():i<4?'<div class="ball '+(i===3?'shadow':'')+'" style="width:100%;--h:'+ [0,152,320,240][i]+'deg"><div class="orb">'+code[i]+'</div></div>':'✧')+'<h2>'+titles[i]+'</h2>'+(i===3?'':profiles[code[i]-1][0])+(i===4?' · '+code[i]:'')+'<div>'+content(i)+(i===4?writeLink:'')+'</div><br><button id="go">'+(i===3?'Далее':i===4?'К результатам':$('next').textContent)+'</button>')
+ if(i===3)attachDownload('go')
  $('go').onclick=()=>i===3?turnCard():i===4?dialog.close():advance()
 }
 function advance(){
- if(!complete){input.value='24081995';change();example=true;render();return}
+ if(!complete){input.value='24081995';change();example=true;track('demo');render();return}
  const i=[0,1,2,3].find(n=>!seen.has(n))
  if(i!==undefined)return openSphere(i)
  show('<h2>Твоё послание от Морозовой</h2><p style="text-align:center">Нажми на печать, чтобы открыть письмо</p><button class="seal" aria-label="Открыть письмо">М</button>')
@@ -64,7 +68,7 @@ $('info').onclick=()=>show('<h2>О методе</h2><p>НУМЕРА — ново
 $('save').onclick=()=>{
  const a=document.createElement('a')
  const result=titles.map((t,i)=>'<h2>'+t+' · '+code[i]+' · '+profiles[code[i]-1][0]+'</h2>'+content(i)+(i===3?'<p>'+wishes[code[3]-1][1]+'</p>':'')).join('')
- a.href=URL.createObjectURL(new Blob(['<!doctype html><meta charset=utf-8><meta name="viewport" content="width=device-width"><title>НУМЕРА</title><style>body{margin:5% auto;padding:1em;max-width:640px;font:18px/1.6 Georgia;color:#432718;background:#fff8eb}b{display:block}span{display:inline-block;border-top:24px solid var(--c);margin:5px;font-size:14px}</style><h1>НУМЕРА</h1>'+result],{type:'text/html'}))
+ a.href=URL.createObjectURL(new Blob(['<!doctype html><meta charset=utf-8><meta name="viewport" content="width=device-width"><title>НУМЕРА</title><style>body{margin:5% auto;text-align:center;padding:1em;max-width:640px;font:18px/1.6 Georgia;color:#432718;background:#fff8eb}b{display:block}span{display:inline-block;border-top:24px solid var(--c);margin:5px;font-size:14px}</style><h1>НУМЕРА</h1>'+result],{type:'text/html'}))
  a.download='Нумера.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
 }
 $('share').onclick=async()=>{
@@ -135,12 +139,16 @@ const rows=[
 ]
 function tarotCard(){
  const index=code[3]-1
+ const [left,top,w,h]=cardBounds(index)
+ const [num,name]=wishes[index][0].split(' · ')
+ return `<div class="tarot" style="--ratio:${w}/${h};background-size:${60000/w}% ${80000/h}%;background-position:${100*left/(600-w)}% ${100*top/(800-h)}%"><div>${num}</div><div>${name}</div></div>`
+}
+function cardBounds(index){
  const row=index<6?0:index<12?1:index<17?2:3
  const [top,bottom,cards]=rows[row]
  const [left,right]=cards[index-[0,6,12,17][row]]
  const w=right-left,h=bottom-top
- const [num,name]=wishes[index][0].split(' · ')
- return `<div class="tarot" style="--ratio:${w}/${h};background-size:${60000/w}% ${80000/h}%;background-position:${100*left/(600-w)}% ${100*top/(800-h)}%"><div>${num}</div><div>${name}</div></div>`
+ return [left,top,w,h]
 }
 
 function turnCard(){
@@ -154,6 +162,7 @@ function turnCard(){
  <p>${wish}</p><footer>Морозова</footer></div></div></div>
  <button id="letter">Открыть письмо</button><button id="again">К расшифровке</button>`)
  document.querySelector('.face').append(front)
+ attachDownload('letter')
  $('again').onclick=()=>openSphere(3)
  $('letter').onclick=advance
  $('letter').focus({preventScroll:true})
